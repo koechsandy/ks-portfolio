@@ -1,20 +1,19 @@
-import React, {useEffect, useRef, useState} from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Button from "./Button.jsx";
-import {TiLocationArrow} from "react-icons/ti";
-import { useWindowScroll} from "react-use";
+import { TiLocationArrow } from "react-icons/ti";
+import { useWindowScroll } from "react-use";
+import { FaBars, FaTimes } from "react-icons/fa";
 import gsap from "gsap"
 
-const navItems  = ['Nexus', 'Vault', 'Prologue', 'About']
+const navItems = ['Home', 'About', 'Projects', 'Contact']
 
 const Navbar = () => {
-    const navContainerRef  = useRef(null)
-    const audioElementRef = useRef(null)
-    const [isAudioPlaying, setIsAudioPlaying] = useState(false)
-    const [isIndicatorActive, setIsIndicatorActive] = useState(false)
+    const navContainerRef = useRef(null)
     const [lastScrollY, setLastScrollY] = useState(0)
     const [isNavVisible, setIsNavVisible] = useState(true)
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
-    const {y: currentScrollY} = useWindowScroll()
+    const { y: currentScrollY } = useWindowScroll()
 
     useEffect(() => {
         if (currentScrollY === 0) {
@@ -34,59 +33,55 @@ const Navbar = () => {
     useEffect(() => {
         gsap.to(navContainerRef.current, {
             y: isNavVisible ? 0 : -100,
-            opacity: isNavVisible ? 1: 0,
+            opacity: isNavVisible ? 1 : 0,
             duration: 0.2
         })
     }, [isNavVisible])
 
-
-    const ToggleAudioIndicator = () => {
-        setIsAudioPlaying((prev) => !prev)
-        setIsIndicatorActive((prev) => !prev)
-    }
-
-    useEffect(() => {
-        if(isAudioPlaying) {
-            audioElementRef.current.play()
-        } else {
-            audioElementRef.current.pause()
-        }
-    }, [isAudioPlaying]);
-
-
     return (
         <div
             ref={navContainerRef}
-             className={"fixed inset-x-0 top-4 z-50 h-16 border-none transition-all duration-700 sm:inset-x-6"}>
-            <header className={"absolute top-1/2 w-full -translate-y-1/2"}/>
+            className={"fixed inset-x-0 top-4 z-50 h-16 border-none transition-all duration-700 sm:inset-x-6"}>
+            <header className={"absolute top-1/2 w-full -translate-y-1/2"} />
             <nav className={"flex size-full items-center justify-between p-4"}>
                 <div className={"flex items-center gap-7"}>
-                    <img src={"/img/logo.png"} alt={"logo"} className={"w-10"}/>
-                    <Button
-                        id={"product-button"}
-                        title={"Products"}
-                        rightIcon={<TiLocationArrow />}
-                        containerClass={"bg-blue-50 md:flex hidden items-cent justify-center gap-1"}
-                    />
+                    <img src={"/img/logo.png"} alt={"logo"} className={"w-10"} />
                 </div>
                 <div className={"flex h-full items-center"}>
-                    <div className={"hidden md:block"}>
+                    {/* Desktop Navigation */}
+                    <div className={"hidden md:flex items-center gap-8"}>
                         {navItems.map((item) => (
                             <a key={item} href={`#${item.toLowerCase()}`} className={"nav-hover-btn"}>{item}</a>
                         ))}
                     </div>
-                    <button className={"ml-10 flex items-center space-x-0.5"} onClick={ToggleAudioIndicator}>
-                        <audio ref={audioElementRef} className={"hidden"} src={"/audio/loop.mp3"} loop />
-                            {[1, 2, 3, 4].map((bar) => (
-                                <div
-                                    key={bar}
-                                    className={`indicator-line ${isIndicatorActive ? 'active': ""}`}
-                                    style={{ animationDelay: `${bar * 0.1}s`}}
-                                ></div>
-                            ))}
+
+                    {/* Mobile Menu Button */}
+                    <button
+                        className="md:hidden text-blue-50 hover:text-violet-300 transition-colors duration-300"
+                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                    >
+                        {isMobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
                     </button>
                 </div>
             </nav>
+
+            {/* Mobile Menu */}
+            {isMobileMenuOpen && (
+                <div className="md:hidden absolute top-full left-0 right-0 bg-black/95 backdrop-blur-sm border-t border-white/20">
+                    <div className="flex flex-col p-4 space-y-4">
+                        {navItems.map((item) => (
+                            <a
+                                key={item}
+                                href={`#${item.toLowerCase()}`}
+                                className="text-blue-50 hover:text-violet-300 transition-colors duration-300 py-2 text-center"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                            >
+                                {item}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )}
         </div>
     )
 }
