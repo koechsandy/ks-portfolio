@@ -87,12 +87,12 @@ const Projects = () => {
 
 
     return (
-        <section className={"bg-black pb-52"} id='projects'>
+        <section className={"bg-black pb-44"} id='projects'>
             <div className={"container mx-auto px-3 md:px-10"}>
                 <div className={"px-5 py-12"}>
-                    <p className={"font-circular-web text-2xl text-blue-50"}>
+                    <h2 className="font-general text-5xl font-bold text-violet-300 uppercase md:text-2xl text-white text-center">
                         Projects
-                    </p>
+                    </h2>
                 </div>
                 <BentoTilt className={"border-hsla relative mb-7 h-72 w-full overflow-hidden rounded-md md:h-[65vh]"}>
                     <BentoCard
@@ -116,13 +116,13 @@ const Projects = () => {
                         />
                     </BentoTilt>
 
-                    <BentoTilt className={"bento-tilt_2"}>
+                    {/* <BentoTilt className={"bento-tilt_2"}>
                         <div className={"flex size-full flex-col justify-between bg-violet-300 p-5"}>
-                            <h1 className={"bento-title special-font max-w-64 text-black"}>M<b>o</b>re pro<b>j</b>ects
+                            <h1 className={"bento-title special-font max-w-64 text-white"}>M<b>o</b>re pro<b>j</b>ects
                                 co<b>m</b>ing s<b>o</b>on!</h1>
-                            <TiLocationArrow className={"m-5 scale-[5] self-end"} />
+                            <TiLocationArrow className={"m-5 scale-[5] self-end text-white"} />
                         </div>
-                    </BentoTilt>
+                    </BentoTilt> */}
                 </div>
             </div>
         </section>

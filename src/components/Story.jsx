@@ -1,6 +1,6 @@
-import React, {useRef} from 'react'
+import React, { useRef } from 'react'
 import AnimatedTitle from "./AnimatedTitle.jsx";
-import {gsap} from "gsap";
+import { gsap } from "gsap";
 import RoundedCorners from "./RoundedCorners.jsx";
 import Button from "./Button.jsx";
 
@@ -47,9 +47,9 @@ const Story = () => {
                 <p className={"font-general text-sm uppercase md:text-[10px]"}>The multiversal ip world</p>
                 <div className={"relative size-full"}>
                     <AnimatedTitle
-                    title={"The st<b>o</b>ry of  <br />a hidden real<b>m</b>"}
-                    sectionId={"#story"}
-                    containerClass={"mt-5 pointer-events-none mix-blend-difference relative z-10"}
+                        title={"The st<b>o</b>ry of  <br />a hidden real<b>m</b>"}
+                        sectionId={"#story"}
+                        containerClass={"mt-5 pointer-events-none mix-blend-difference relative z-10"}
                     />
                     <div className={"story-img-container"}>
                         <div className={"story-img-mask"}>
